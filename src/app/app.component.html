@@ -1,0 +1,55 @@
+<div class="app-container" [class.light-theme]="!isDarkTheme">
+  <button class="theme-toggle" (click)="toggleTheme()">
+    {{ isDarkTheme ? '☀️' : '🌙' }}
+  </button>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <div class="ticker-item" *ngFor="let item of carouselItems">
+        <span class="t-code">{{item.code}}</span>
+        <span class="t-val">{{item.val | number:'1.2-2'}}</span>
+      </div>
+      <div class="ticker-item" *ngFor="let item of carouselItems">
+        <span class="t-code">{{item.code}}</span>
+        <span class="t-val">{{item.val | number:'1.2-2'}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-card">
+    <header>
+      <h1>Currency Converter</h1>
+      <p>Live Exchange Rates</p>
+    </header>
+
+    <div class="converter-body">
+      <div class="input-group">
+        <label>Amount</label>
+        <input type="number" [(ngModel)]="amount" (input)="calculate()">
+      </div>
+
+      <div class="selection-row">
+        <div class="sel-box">
+          <label>From</label>
+          <select [(ngModel)]="fromCurr" (change)="calculate()">
+            <option *ngFor="let c of getFilteredFrom()" [value]="c">{{c}}</option>
+          </select>
+        </div>
+
+        <button class="swap-icon-btn" (click)="swap()">⇄</button>
+
+        <div class="sel-box">
+          <label>To</label>
+          <select [(ngModel)]="toCurr" (change)="calculate()">
+            <option *ngFor="let c of getFilteredTo()" [value]="c">{{c}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-display">
+        <span class="summary">{{amount}} {{fromCurr}} is roughly</span>
+        <h2 class="main-res">{{result | number:'1.2-2'}} <span>{{toCurr}}</span></h2>
+      </div>
+    </div>
+  </div>
+</div>
